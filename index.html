@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>美国历代全史</title>
+<meta name="theme-color" content="#1d2b5e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="美国史">
 <meta name="claude:search" content="一个简体中文的美国通史网页，从原住民时代、殖民地、独立战争到今天，分为时期、总统、大事、地图、人物、法律、同期中国与世界、图表等多个标签页。可以看领土扩张和建州地图、古今地名、历任总统与副总统、国务卿和首席大法官总表、宪法修正案与重要判例，点开任何条目即可在弹窗中阅读并跳转到维基百科。明亮的海军蓝与红色配色，适合手机阅读，类似历史年表或总统列表。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&display=swap">
@@ -272,5 +279,10 @@ footer{border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-si
 <script src="en-events.js"></script>
 <script src="lib/us-map.js"></script>
 <script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|anthropic/i.test(location.hostname)) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
 </body>
 </html>
